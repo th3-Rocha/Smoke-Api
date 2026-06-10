@@ -1,0 +1,14 @@
+services:
+  postgres:
+    image: postgres:latest
+    ports:
+      - "5732:5432"
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: passwordAdmin
+      POSTGRES_DB: SmokeDatabase
+    volumes:
+      - postgres_data:/var/lib/postgresql
+
+volumes:
+  postgres_data:

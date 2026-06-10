@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Smoke.API/Smoke.API.csproj" />
+    <Project Path="src/Smoke.Application/Smoke.Application.csproj" />
+    <Project Path="src/Smoke.Domain/Smoke.Domain.csproj" />
+    <Project Path="src/Smoke.Infrastructure/Smoke.Infrastructure.csproj" />
+  </Folder>
+</Solution>

@@ -8,24 +8,46 @@ namespace Smoke.Infrastructure.Repositories;
 
 public class GameRepository(AppDbContext context) : IGameRepository
 {
-    public async Task<Game?> GetGamesAsync(decimal? minPrice, decimal? maxPrice, string? sortBy, int? take)
+    public async Task<IEnumerable<Game>> GetGamesAsync(decimal? minPrice, decimal? maxPrice, string? sortBy, int? take)
     {
-        IQueryable<Game?> query = context.Games;
-        return await query.ToListAsync();
-        ///fazser toda a questao da querrable
+        IQueryable<Game> query = context.Games;
 
+        if (minPrice.HasValue)
+        {
+            query = query.Where(g => g.Price >= minPrice.Value);
+        }
+        if (maxPrice.HasValue)
+        {
+            query = query.Where(g => g.Price <= maxPrice.Value);
+        }
+
+
+        query = sortBy?.ToLower() switch
+        {
+            "title" => query.OrderBy(g => g.Title),
+            "price" => query.OrderBy(g => g.Price),
+            "pricedesc" => query.OrderByDescending(g => g.Price),
+            _ => query.OrderBy(g => g.Id)
+        };
+
+        if (take.HasValue)
+        {
+            query = query.Take(take.Value);
+        }
+
+
+        return await query.ToListAsync();
     }
     public async Task<Game?> GetByIdAsync(Guid id)
     {
         return await context.Games.FindAsync(id);
     }
-    public async Task<IEnumerable<Game?>> GetAllAsync()
+    public async Task<IEnumerable<Game>> GetAllAsync()
     {
-        IQueryable<Game?> query = context.Games;
+        IQueryable<Game> query = context.Games;
 
         return await query.ToListAsync();
     }
-    //criar o que usa querryable sla
     public async Task AddAsync(Game game)
     {
         context.Games.Add(game);

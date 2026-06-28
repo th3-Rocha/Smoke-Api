@@ -1,6 +1,5 @@
-using Smoke.Domain.Entities;
+
 using Smoke.Domain.Repositories;
-using Smoke.Application.UseCases.Games.GetGame;
 
 namespace Smoke.Application.UseCases.Games.GetGame;
 

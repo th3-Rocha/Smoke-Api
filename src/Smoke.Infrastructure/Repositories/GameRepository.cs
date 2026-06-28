@@ -8,7 +8,7 @@ namespace Smoke.Infrastructure.Repositories;
 
 public class GameRepository(AppDbContext context) : IGameRepository
 {
-    public async Task<IEnumerable<Game>> GetGamesAsync(decimal? minPrice, decimal? maxPrice, string? sortBy, int? take)
+    public async Task<IEnumerable<Game>> GetGamesAsync(decimal? minPrice, decimal? maxPrice, string? sortBy, int take)
     {
         IQueryable<Game> query = context.Games;
 
@@ -30,12 +30,15 @@ public class GameRepository(AppDbContext context) : IGameRepository
             _ => query.OrderBy(g => g.Id)
         };
 
-        if (take.HasValue)
-        {
-            query = query.Take(take.Value);
-        }
+        query = query.Take(take);
 
 
+        return await query.ToListAsync();
+    }
+    public async Task<IEnumerable<Game>> GetAllFromCategoryAsync(Guid CategoryId)
+    {
+        IQueryable<Game> query = context.Games;
+        query = query.Where(g => g.CategoryId == CategoryId);
         return await query.ToListAsync();
     }
     public async Task<Game?> GetByIdAsync(Guid id)

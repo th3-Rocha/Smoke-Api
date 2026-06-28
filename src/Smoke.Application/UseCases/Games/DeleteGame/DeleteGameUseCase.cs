@@ -8,9 +8,9 @@ namespace Smoke.Application.UseCases.Games.DeleteGame;
 
 public class CreateGameUseCase(IGameRepository gameRepository)
 {
-    public async Task<DeleteGameOutput> ExecuteAsync(DeleteGameInput input)
+    public async Task<DeleteGameOutput> ExecuteAsync(DeleteGameInput deleteGameInput)
     {
-        var gameItem = await gameRepository.GetByIdAsync(input.Id) ?? throw new Exception("not found");
+        var gameItem = await gameRepository.GetByIdAsync(deleteGameInput.Id) ?? throw new Exception("not found");
         await gameRepository.DeleteAsync(gameItem);
         return new DeleteGameOutput(gameItem.Id);
     }

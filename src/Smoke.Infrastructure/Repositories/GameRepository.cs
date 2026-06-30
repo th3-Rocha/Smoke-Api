@@ -41,6 +41,7 @@ public class GameRepository(AppDbContext context) : IGameRepository
         query = query.Where(g => g.CategoryId == CategoryId);
         return await query.ToListAsync();
     }
+
     public async Task<Game?> GetByIdAsync(Guid id)
     {
         return await context.Games.FindAsync(id);

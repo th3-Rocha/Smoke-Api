@@ -6,7 +6,7 @@ using Somoke.Application.UseCases.Games.DeleteGame;
 namespace Smoke.Application.UseCases.Games.DeleteGame;
 
 
-public class CreateGameUseCase(IGameRepository gameRepository)
+public class DeleteGameUseCase(IGameRepository gameRepository)
 {
     public async Task<DeleteGameOutput> ExecuteAsync(DeleteGameInput deleteGameInput)
     {

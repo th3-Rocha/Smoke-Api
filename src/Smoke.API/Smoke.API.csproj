@@ -9,15 +9,12 @@
 
   <ItemGroup>
     <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.4" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore" Version="10.0.9" />
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference
-            Include="..\Smoke.Infrastructure\Smoke.Infrastructure.csproj"
-        />
-        <ProjectReference
-            Include="..\Smoke.Application\Smoke.Application.csproj"
-        />
+    <ProjectReference Include="..\Smoke.Infrastructure\Smoke.Infrastructure.csproj" />
+        <ProjectReference Include="..\Smoke.Application\Smoke.Application.csproj" />
   </ItemGroup>
 
 </Project>
